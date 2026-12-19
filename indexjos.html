@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV Años</title>
+
+<!-- EDITAR (opcional pero muy recomendado): estas etiquetas hacen que al
+     pegar el link en WhatsApp aparezca una tarjeta con foto y texto, en
+     vez de solo el link pelón. Cambia el texto y, sobre todo, agrega una
+     foto en /images/portada-compartir.jpg (ideal: horizontal, 1200x630px)
+     y descomenta la línea "og:image" de abajo. -->
+<meta property="og:title" content="Mis XV Años — Daira">
+<meta property="og:description" content="Te invito a celebrar conmigo esta noche tan especial.">
+<meta property="og:image" content="https://joebolivr-svg.github.io/Xv/images/portada-compartir.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  html{ font-size:17.5px; scroll-behavior:smooth; }
+  :root{
+    --ivory:#FFF0E8;
+    --ivory-deep:#FBD9CB;
+    --blush:#F6A58F;
+    --blush-deep:#E8806B;
+    --sage:#A8B79A;
+    --gold:#CDA650;
+    --gold-bright:#E6C05F;
+    --gold-dark:#A47D2C;
+    --ink:#4A2C2A;
+    --ink-soft:#7A524C;
+    --line: rgba(205,166,80,0.55);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    overflow-x:hidden;
+  }
+  .eyebrow{
+    font-family:'Cinzel', serif;
+    letter-spacing:0.3em;
+    font-size:0.85rem;
+    color:var(--gold-dark);
+    text-transform:uppercase;
+  }
+  h1,h2{
+    font-family:'Cinzel', serif;
+    font-weight:500;
+    letter-spacing:0.06em;
+    margin:0;
+  }
+  h2{ font-size:1.7rem; }
+  .script{ font-family:'Parisienne', cursive; font-weight:400; }
+  .divider{ display:flex; align-items:center; justify-content:center; gap:14px; margin:22px 0; }
+  .divider svg{ width:90px; height:22px; }
+  .frame-corner{ position:absolute; width:64px; height:64px; opacity:0.85; pointer-events:none; }
+  .tl{ top:18px; left:18px; }
+  .tr{ top:18px; right:18px; transform:scaleX(-1); }
+  .bl{ bottom:18px; left:18px; transform:scaleY(-1); }
+  .br{ bottom:18px; right:18px; transform:scale(-1,-1); }
+  #cover{
+    position:fixed; inset:0; z-index:50;
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(ellipse at center, #FFF9F5 0%, var(--ivory) 50%, var(--ivory-deep) 100%);
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+  #cover.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+  .cover-inner{ position:relative; text-align:center; padding:56px 40px; max-width:480px; }
+  .cover-inner .eyebrow{ margin-bottom:10px; }
+  .cover-name{
+    font-size:clamp(2.8rem, 9vw, 4.4rem);
+    line-height:1.25;
+    /* el relleno evita que se recorten las curvas de la letra (J, G, etc.)
+       con el efecto dorado; los márgenes negativos compensan el espacio */
+    padding:0.22em 0.15em;
+    margin:-0.1em 0 -0.12em;
+    background: linear-gradient(100deg,
+      var(--gold-dark) 0%, var(--gold-dark) 35%,
+      #fff2d9 48%, var(--gold-bright) 52%,
+      var(--gold-dark) 65%, var(--gold-dark) 100%);
+    background-size:250% 100%;
+    background-position:0% 0%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:var(--gold-dark);
+    animation: shimmer 5s ease-in-out infinite;
+  }
+  @keyframes shimmer{
+    0%{ background-position:120% 0%; }
+    50%{ background-position:-20% 0%; }
+    100%{ background-position:-120% 0%; }
+  }
+  @supports not (background-clip:text){
+    .cover-name{ color:var(--gold-dark); }
+  }
+  .cover-sub{ font-size:1.2rem; color:var(--ink-soft); margin-bottom:34px; letter-spacing:0.02em; }
+  .seal{
+    width:140px; height:140px; margin:0 auto 20px;
+    border-radius:50%;
+    background: none;
+    background-image: url('images/sello.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    display:inline-block;
+    box-shadow: 0 12px 32px rgba(140,106,52,0.25);
+    cursor:pointer; border:none;
+    padding:0;
+    font-family:'Cinzel', serif; color:transparent; font-size:0;
+    transition: transform .4s ease, box-shadow .4s ease;
+    animation: sealPulse 3s ease-in-out infinite;
+  }
+  .seal:hover{ transform:scale(1.06); box-shadow: 0 16px 40px rgba(140,106,52,0.35); }
+  .seal:active{ transform:scale(0.94); }
+  @keyframes sealPulse{
+    0%,100%{ box-shadow: 0 12px 32px rgba(140,106,52,0.25); }
+    50%{ box-shadow: 0 12px 40px rgba(140,106,52,0.4); }
+  }
+  @keyframes pulse{
+    0%,100%{ box-shadow: 0 8px 22px rgba(140,106,52,0.35), inset 0 0 0 2px rgba(255,255,255,0.35); }
+    50%{ box-shadow: 0 8px 30px rgba(140,106,52,0.55), inset 0 0 0 2px rgba(255,255,255,0.55); }
+  }
+  .seal.opening{ animation: crack .7s ease forwards; }
+  @keyframes crack{
+    0%{ transform:scale(1) rotate(0deg); }
+    40%{ transform:scale(1.18) rotate(8deg); }
+    100%{ transform:scale(2.4) rotate(20deg); opacity:0; }
+  }
+  .tap-hint{ font-family:'Cinzel', serif; font-size:0.75rem; letter-spacing:0.3em; color:var(--gold-dark); text-transform:uppercase; opacity:0.75; }
+  main{ display:none; }
+  main.show{ display:block; }
+  section{ position:relative; padding:52px 24px; max-width:780px; margin:0 auto; text-align:center; }
+  .reveal{ opacity:0; transform:translateY(26px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- movimiento de letras al desplazarse ---------- */
+  .word{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(16px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .reveal.in .word{ opacity:1; transform:translateY(0); }
+
+  /* ---------- cuenta regresiva ---------- */
+  .countdown{
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:38px;
+  }
+  .cd-box{
+    background:#FFFBF8;
+    border:1px solid var(--gold);
+    box-shadow:0 10px 26px rgba(205,166,80,0.18);
+    width:88px;
+    padding:18px 6px 14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .cd-num{
+    font-family:'Cinzel', serif;
+    font-size:2rem;
+    color:var(--gold-dark);
+    letter-spacing:0.02em;
+  }
+  .cd-label{
+    margin-top:6px;
+    font-family:'Cinzel', serif;
+    font-size:0.62rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  @media (max-width:520px){
+    .cd-box{ width:72px; padding:14px 4px 10px; }
+    .cd-num{ font-size:1.6rem; }
+  }
+  #bienvenida{ padding-top:76px; }
+  #bienvenida .cover-name{ font-size:clamp(2.3rem,7vw,3.5rem); }
+  .quote{ font-style:italic; font-size:1.35rem; color:var(--ink-soft); max-width:540px; margin:26px auto 0; line-height:1.65; }
+  .section-heading{ margin-top:40px; margin-bottom:0; }
+  .section-heading:first-of-type{ margin-top:0; }
+  .cards{ display:flex; gap:26px; justify-content:center; flex-wrap:wrap; margin-top:36px; }
+  .card{
+    background:#FFFBF8; border:1px solid var(--gold); border-radius:2px;
+    padding:36px 30px; width:280px; position:relative;
+    box-shadow:0 10px 30px rgba(205,166,80,0.16), inset 0 0 0 4px #FFFBF8, inset 0 0 0 5px rgba(205,166,80,0.45);
+  }
+  .card .frame-corner{ width:26px; height:26px; }
+  .card .tl{top:8px;left:8px;} .card .tr{top:8px;right:8px;}
+  .card .bl{bottom:8px;left:8px;} .card .br{bottom:8px;right:8px;}
+  .card h3{ font-family:'Cinzel', serif; font-size:1.05rem; letter-spacing:0.1em; color:var(--gold-dark); margin:8px 0 14px; text-transform:uppercase; }
+  .card .big{ font-family:'Parisienne', cursive; font-size:2.1rem; color:var(--ink); margin:4px 0; }
+  .card p{ margin:3px 0; color:var(--ink-soft); font-size:1.15rem; }
+  .map-btn{
+    display:inline-block; margin-top:26px; padding:14px 36px; border:1px solid var(--gold);
+    color:var(--gold-dark); text-decoration:none; font-family:'Cinzel', serif; font-size:0.82rem;
+    letter-spacing:0.2em; text-transform:uppercase; transition: background .35s ease, color .35s ease;
+  }
+  .map-btn:hover{ background:var(--gold); color:#fff; }
+  .card .map-btn{ margin-top:22px; padding:12px 26px; }
+  #galeria h2{ margin-bottom:8px; }
+  .gallery-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:30px; margin-top:44px; }
+  .polaroid{
+    background:#fff; padding:14px 14px 34px; box-shadow:0 12px 24px rgba(46,38,25,0.12);
+    transform:rotate(var(--r,0deg)); transition: transform .35s ease, box-shadow .35s ease; cursor:default;
+  }
+  .polaroid:nth-child(odd){ --r:-3deg; }
+  .polaroid:nth-child(even){ --r:2.5deg; }
+  .polaroid:hover{ transform:rotate(0deg) translateY(-6px); box-shadow:0 18px 30px rgba(46,38,25,0.18); }
+  .photo-slot{
+    aspect-ratio:4/5; width:100%; position:relative; overflow:hidden;
+    background: linear-gradient(135deg, #fde3d6, #f8cdbb); border:1px solid var(--line);
+  }
+  .photo-slot .real-photo{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-slot .placeholder-fallback{
+    display:none; position:absolute; inset:0; flex-direction:column; align-items:center;
+    justify-content:center; gap:8px; color:var(--gold-dark);
+  }
+  .photo-slot .placeholder-fallback svg{ width:40px; height:40px; opacity:0.6; }
+  .photo-slot .placeholder-fallback span{ font-family:'Cinzel', serif; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75; }
+  .polaroid .cap{ display:block; text-align:center; margin-top:12px; font-family:'Parisienne', cursive; font-size:1.8rem; color:var(--ink-soft); }
+  .people{ display:flex; gap:60px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+  .people div h4{ font-family:'Cinzel', serif; font-size:0.8rem; letter-spacing:0.16em; color:var(--gold-dark); text-transform:uppercase; margin-bottom:10px; }
+  .people div p{ margin:3px 0; color:var(--ink-soft); font-size:1.15rem; }
+  #rsvp{ padding-bottom:60px; }
+  .whatsapp-btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:24px; padding:16px 40px;
+    background:linear-gradient(135deg, var(--gold-dark), var(--gold-bright) 50%, var(--gold-dark)); color:#fffaf0; text-decoration:none; font-family:'Cinzel', serif;
+    font-size:0.85rem; letter-spacing:0.16em; text-transform:uppercase; border-radius:2px;
+    transition: background .3s ease, transform .3s ease;
+  }
+  .whatsapp-btn:hover{ background:#725220; transform:translateY(-2px); }
+
+  /* ---------- pase de entrada con QR ---------- */
+  footer{ text-align:center; padding:50px 24px 90px; font-family:'Parisienne', cursive; font-size:1.5rem; color:var(--gold-dark); }
+  #musicToggle{
+    position:fixed; bottom:22px; right:22px; z-index:40; width:52px; height:52px; border-radius:50%;
+    border:1px solid var(--gold); background:#fff; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 8px 20px rgba(140,106,52,0.25); transition: transform .3s ease;
+  }
+  #musicToggle:hover{ transform:scale(1.08); }
+  #musicToggle svg{ width:22px; height:22px; fill:var(--gold-dark); }
+  #musicToggle.playing svg.icon-off{ display:none; }
+  #musicToggle:not(.playing) svg.icon-on{ display:none; }
+  .seal.photo-mode{
+    background-size:cover;
+    background-position:center;
+    color:transparent;
+    box-shadow: 0 8px 22px rgba(140,106,52,0.35), inset 0 0 0 3px rgba(255,255,255,0.6);
+  }
+  #musicNote{
+    position:fixed; bottom:80px; right:22px; z-index:40; max-width:220px; background:#fff;
+    border:1px solid var(--line); padding:10px 14px; font-size:0.85rem; color:var(--ink-soft);
+    box-shadow:0 8px 20px rgba(140,106,52,0.18); display:none;
+  }
+  #musicNote.show{ display:block; }
+  @media (max-width:520px){
+    html{ font-size:16.5px; }
+    .cards{ gap:18px; }
+    .card{ width:100%; max-width:320px; }
+    .people{ gap:32px; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+  .bg-layer{ position:fixed; inset:0; z-index:-1; overflow:hidden; background:var(--ivory); }
+  .bg-layer img, .bg-layer video{ width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s ease; }
+  .bg-blur{
+    position:absolute; inset:-40px; background-size:cover; background-position:center;
+    filter:blur(30px); opacity:0; transition:opacity .6s ease;
+  }
+  .bg-layer.smart{ display:flex; align-items:center; justify-content:center; }
+  .bg-layer.smart img{
+    flex:none; position:relative; width:auto; height:auto; object-fit:fill;
+    /* bordes difuminados: la foto se funde con el fondo, sin cortes marcados */
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .bg-layer.smart .bg-blur.on{ opacity:0.55; }
+  .bg-layer img[src]:not([src=""]){ opacity:0.55; }
+  .bg-overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg,
+      rgba(255,243,234,0.72) 0%,
+      rgba(252,214,196,0.72) 50%,
+      rgba(246,216,158,0.72) 100%);
+    background-size:100% 300%;
+    background-position:0 calc(var(--p,0) * 100%);
+  }
+  /* brillo dorado flotante */
+  #sparkles{ position:fixed; inset:0; z-index:55; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<!-- ===================== FONDO GENERAL (opcional) =====================
+     AUTOMÁTICO: si guardas una foto llamada "fondo.jpg" dentro de la
+     carpeta /images, aparecerá sola como fondo. Si no existe, no se ve
+     nada raro (se oculta sola).
+     ¿Prefieres VIDEO en vez de foto?: borra el src="images/fondo.jpg" de
+     abajo, elimina las marcas de comentario que envuelven el bloque de
+     video que está justo debajo, y guarda tu archivo como /images/video.mp4.
+====================================================================== -->
+<div class="bg-layer" id="bgLayer">
+  <div class="bg-blur" id="bgBlur"></div>
+  <img id="bgImage" data-name="fondo" src="images/fondo.jpg" alt="" onerror="tryNextExt(this)">
+  <!--
+  <video autoplay muted loop playsinline style="opacity:0.55">
+    <source src="images/video.mp4" type="video/mp4">
+  </video>
+  -->
+  <div class="bg-overlay"></div>
+</div>
+
+<canvas id="sparkles" aria-hidden="true"></canvas>
+
+<!-- ===================== PANTALLA DE PORTADA / SELLO ===================== -->
+<div id="cover">
+  <div class="cover-inner">
+    <div class="frame-corner tl" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.4"/><circle cx="14" cy="2" r="2.4" fill="#E6C05F"/></svg></div>
+    <div class="frame-corner tr" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.4"/><circle cx="14" cy="2" r="2.4" fill="#E6C05F"/></svg></div>
+    <div class="frame-corner bl" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.4"/><circle cx="14" cy="2" r="2.4" fill="#E6C05F"/></svg></div>
+    <div class="frame-corner br" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.4"/><circle cx="14" cy="2" r="2.4" fill="#E6C05F"/></svg></div>
+
+    <p class="eyebrow">Mis quince años</p>
+    <h1 class="cover-name script">Joselin</h1>
+    <p class="cover-sub">Un baile en mi honor, en el mejor estilo de la temporada</p>
+
+    <button class="seal" id="sealBtn" aria-label="Abrir invitación">XV</button>
+    <p class="tap-hint">Toca el sello para abrir</p>
+  </div>
+</div>
+
+<!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+<main id="main">
+
+  <section id="bienvenida" class="reveal">
+    <p class="eyebrow">Con la bendición de Dios y de mis padres</p>
+    <h1 class="cover-name script">Joselin Córdova Santos</h1>
+    <div class="divider">
+      <svg viewBox="0 0 90 22"><path d="M0 11 H32 M58 11 H90" stroke="#CDA650" stroke-width="1"/>
+        <g transform="translate(45,11)">
+          <ellipse rx="3.2" ry="6" fill="#F6A58F" opacity="0.85" transform="rotate(0)"/>
+          <ellipse rx="3.2" ry="6" fill="#F6A58F" opacity="0.85" transform="rotate(72)"/>
+          <ellipse rx="3.2" ry="6" fill="#F6A58F" opacity="0.85" transform="rotate(144)"/>
+          <ellipse rx="3.2" ry="6" fill="#F6A58F" opacity="0.85" transform="rotate(216)"/>
+          <ellipse rx="3.2" ry="6" fill="#F6A58F" opacity="0.85" transform="rotate(288)"/>
+          <circle r="2.6" fill="#D9B76A"/>
+        </g>
+      </svg>
+    </div>
+    <p class="quote">
+      "Ayer era una niña llena de sueños, hoy soy una joven con el corazón agradecido por todo lo vivido. 
+       Ven a iluminar con tu presencia esta noche tan especial donde celebramos mis XV años y la alegría de seguir caminando juntos."
+    </p>
+  </section>
+
+  <section id="cuenta-regresiva" class="reveal">
+    <p class="eyebrow">Faltan solo</p>
+    <h2>Cuenta regresiva</h2>
+    <div class="countdown" id="countdown">
+      <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-label">Días</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-label">Horas</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdMinutes">00</span><span class="cd-label">Min</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdSeconds">00</span><span class="cd-label">Seg</span></div>
+    </div>
+    <p id="countdownDone" class="quote" style="display:none;">¡Hoy es el gran día! Nos vemos en la fiesta ✦</p>
+  </section>
+
+  <section id="detalles" class="reveal">
+    <p class="eyebrow">Celebración</p>
+    <h2>Fecha &amp; Lugar</h2>
+    <div class="cards">
+      <!-- ===== CEREMONIA (IGLESIA) — edita los textos entre corchetes [ ] y pega
+           el link de Google Maps de la iglesia en el botón de abajo ===== -->
+      <div class="card">
+        <div class="frame-corner tl"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.2"/></svg></div>
+        <div class="frame-corner tr"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.2"/></svg></div>
+        <h3>Ceremonia</h3>
+        <p class="big" id="ceremonyDate">—</p>
+        <p>4:00 p.m</p>
+        <p>Iglesia Adventista "Santos" Distrito Ocampo</p>
+        <p>86490 De los Santos, Tab.</p>
+        <a class="map-btn" href="https://maps.app.goo.gl/JZvE6A3677VWDswKA" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+
+      <div class="card">
+        <div class="frame-corner tl"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.2"/></svg></div>
+        <div class="frame-corner tr"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.2"/></svg></div>
+        <h3>Recepción</h3>
+        <!-- Esta fecha se llena SOLA con la fecha real de EVENT_DATE (más
+             abajo en el <script>, junto a la cuenta regresiva). No hace
+             falta escribirla aquí a mano ni mantenerla sincronizada. -->
+        <p class="big" id="receptionDate">—</p>
+        <p> 5:00 p. m.</p>
+        <p>Asociación Ganadera de Cárdenas</p>
+        <p>Carretera Malpaso-el Bellote 86520 Cárdenas, Tab. México</p>
+        <a class="map-btn" href="https://maps.app.goo.gl/NQ4VcYiLWJAnZbXR9" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+
+    <!-- Sección de detalles extra: código de vestimenta + 2 tarjetas en blanco
+         listas por si necesitas agregar más información (menú, mesa de regalos, etc.) -->
+    <p class="eyebrow section-heading">Buena información</p>
+    <h2>Más detalles</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="frame-corner tl"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.2"/></svg></div>
+        <div class="frame-corner tr"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.2"/></svg></div>
+        <h3>Código de Vestimenta</h3>
+        <p>Formal</p>
+        <!-- EDITAR: ajusta el texto de restricción de color si aplica -->
+        <p class="big">Tonos de Vestimenta Rosado, Dorado y blanco</p>
+      </div>
+      <div class="card">
+        <div class="frame-corner tl"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.2"/></svg></div>
+        <div class="frame-corner tr"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.2"/></svg></div>
+        <!-- EDITAR: usa esta tarjeta libre para lo que necesites (menú, mesa de regalos, transporte...) -->
+        <h3>Vestimenta Opcional</h3>
+        <p class="big">Si gustas puedes acompañar a la Quinceañera con botas y sombrero</p>
+        <p></p>
+      </div>
+      <div class="card">
+        <div class="frame-corner tl"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.2"/></svg></div>
+        <div class="frame-corner tr"><svg viewBox="0 0 64 64"><path d="M2 62 V14 Q2 2 14 2 H62" fill="none" stroke="#CDA650" stroke-width="1.2"/></svg></div>
+        <!-- EDITAR: segunda tarjeta libre -->
+        <h3>Sobre Sorpresa</h3>
+        <p class="big">El mejor regalo es tu asistencia, pero si deseas tener un detalle conmigo, habrá un cofre para sobres en la recepción.</p>
+        <p>Gracias.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="reveal">
+    <p class="eyebrow">Recuerdos</p>
+    <h2>Galería</h2>
+    <div class="gallery-grid">
+      <!-- AUTOMÁTICO: guarda tus fotos en /images con estos nombres exactos
+           (foto1 a foto6 — en jpg, jpeg, png o webp) y
+           aparecerán solas. ¿Quieres más de 4 fotos? copia un bloque
+           .polaroid completo y usa el siguiente número (foto5, etc). -->
+      <div class="polaroid">
+        <div class="photo-slot">
+          <img class="real-photo" data-name="foto1" src="images/foto1.jpg" alt="" onerror="tryNextExt(this)">
+          <div class="placeholder-fallback"><svg viewBox="0 0 24 24"><path d="M9 3l-1.5 2H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2h-3.5L15 3H9zm3 15a5 5 0 110-10 5 5 0 010 10z"/></svg><span>Foto 1</span></div>
+        </div>
+        <span class="cap">Siempre niña</span>
+      </div>
+      <div class="polaroid">
+        <div class="photo-slot">
+          <img class="real-photo" data-name="foto2" src="images/foto2.jpg" alt="" onerror="tryNextExt(this)">
+          <div class="placeholder-fallback"><svg viewBox="0 0 24 24"><path d="M9 3l-1.5 2H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2h-3.5L15 3H9zm3 15a5 5 0 110-10 5 5 0 010 10z"/></svg><span>Foto 2</span></div>
+        </div>
+        <span class="cap">modo pirata huuu</span>
+      </div>
+      <div class="polaroid">
+        <div class="photo-slot">
+          <img class="real-photo" data-name="foto3" src="images/foto3.jpg" alt="" onerror="tryNextExt(this)">
+          <div class="placeholder-fallback"><svg viewBox="0 0 24 24"><path d="M9 3l-1.5 2H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2h-3.5L15 3H9zm3 15a5 5 0 110-10 5 5 0 010 10z"/></svg><span>Foto 3</span></div>
+        </div>
+        <span class="cap">mis primeros años</span>
+      </div>
+      <div class="polaroid">
+        <div class="photo-slot">
+          <img class="real-photo" data-name="foto4" src="images/foto4.jpg" alt="" onerror="tryNextExt(this)">
+          <div class="placeholder-fallback"><svg viewBox="0 0 24 24"><path d="M9 3l-1.5 2H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2h-3.5L15 3H9zm3 15a5 5 0 110-10 5 5 0 010 10z"/></svg><span>Foto 4</span></div>
+        </div>
+        <span class="cap">Creciendo</span>
+      </div>
+      <div class="polaroid">
+        <div class="photo-slot">
+          <img class="real-photo" data-name="foto5" src="images/foto5.jpg" alt="" onerror="tryNextExt(this)">
+          <div class="placeholder-fallback"><svg viewBox="0 0 24 24"><path d="M9 3l-1.5 2H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2h-3.5L15 3H9zm3 15a5 5 0 110-10 5 5 0 010 10z"/></svg><span>Foto 5</span></div>
+        </div>
+        <span class="cap">Mis momentos</span>
+      </div>
+      <div class="polaroid">
+        <div class="photo-slot">
+          <img class="real-photo" data-name="foto6" src="images/foto6.jpg" alt="" onerror="tryNextExt(this)">
+          <div class="placeholder-fallback"><svg viewBox="0 0 24 24"><path d="M9 3l-1.5 2H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2h-3.5L15 3H9zm3 15a5 5 0 110-10 5 5 0 010 10z"/></svg><span>Foto 6</span></div>
+        </div>
+        <span class="cap">Mi historia</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="anfitriones" class="reveal">
+    <p class="eyebrow">Con cariño</p>
+    <h2>Mis padres &amp; padrinos</h2>
+    <div class="people">
+      <div>
+        <h4>Padres</h4>
+        <!-- EDITAR: nombres de los padres -->
+        <p>Saúl Córdova Pérez</p>
+        <p>Juana Cristel Santos</p>
+      </div>
+      <div>
+        <h4>Madrina De Brindis</h4>
+        <!-- EDITAR: nombres de los padrinos -->
+        <p>Cecilia Córdova Pérez</p>
+       </div>
+  </section>
+
+  <section id="rsvp" class="reveal">
+    <p class="eyebrow">Tu presencia es mi mejor regalo</p>
+    <h2>Confirma tu asistencia</h2>
+    <a class="whatsapp-btn" href="https://wa.me/526563153136?text=Confirmo%20mi%20asistencia%20a%20los%20XV%20años" target="_blank" rel="noopener">
+      Confirmar por WhatsApp
+    </a>
+  </section>
+
+  <footer>
+    Con cariño, Joselin ✦
+  </footer>
+</main>
+
+<!-- ===================== AUDIO MULTITRACK ===================== -->
+<!-- AUTOMÁTICO: guarda tus archivos en /images/ con estos nombres:
+     - sello.mp3 (sonido de apertura, única vez, 0.5 seg después de tocar)
+     - musica.mp3 (música de fondo en bucle durante la invitación)
+     Ambos pueden ser .mp3, .wav u .ogg — se prueban solos. -->
+
+<!-- Sonido de apertura: sin loop, se toca sola una sola vez -->
+<audio id="sealSound">
+  <source src="images/sello.mp3" type="audio/mpeg">
+  <source src="images/sello.ogg" type="audio/ogg">
+  <source src="images/sello.wav" type="audio/wav">
+</audio>
+
+<!-- Música de fondo: en bucle continuo -->
+<audio id="bgMusic" loop>
+  <source src="images/musica.mp3" type="audio/mpeg">
+  <source src="images/musica.ogg" type="audio/ogg">
+  <source src="images/musica.wav" type="audio/wav">
+</audio>
+<button id="musicToggle" aria-label="Activar música">
+  <svg class="icon-on" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  <svg class="icon-off" viewBox="0 0 24 24"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM16.5 12c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM3 9v6h4l5 5V4L7 9H3z"/></svg>
+</button>
+<div id="musicNote">Agrega el enlace de tu canción en el código (elemento &lt;audio&gt;) para activar la música.</div>
+
+
+<script>
+  const IMG_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+  function tryNextExt(img){
+    const i = parseInt(img.dataset.tryIndex || '0', 10) + 1;
+    if (i < IMG_EXTS.length){
+      img.dataset.tryIndex = i;
+      img.src = `images/${img.dataset.name}.${IMG_EXTS[i]}`;
+    } else {
+      img.style.display = 'none';
+      if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
+    }
+  }
+
+  const cover = document.getElementById('cover');
+  const seal = document.getElementById('sealBtn');
+  const main = document.getElementById('main');
+  const musicBtn = document.getElementById('musicToggle');
+  const audio = document.getElementById('bgMusic');
+  const sealAudio = document.getElementById('sealSound');
+  const note = document.getElementById('musicNote');
+
+  // Volumen inicial de ambas pistas:
+  // MUSIC_VOLUME: música de fondo en bucle (editado arriba)
+  // SEAL_VOLUME: sonido de apertura (único)
+  const SEAL_VOLUME = 0.45;
+
+  // =====================================================================
+  // INTERRUPTOR DEL SELLO — elige entre color liso o una foto tuya:
+  //
+  // SEAL_STYLE:
+  //   'color' -> el sello dorado/blush de siempre (como está ahora).
+  //   'photo' -> usa una foto tuya como fondo circular del sello, en vez
+  //              del color. Guarda tu foto en /images con el nombre
+  //              "sello" (por ejemplo sello.jpg, sello.png o sello.webp
+  //              — se prueban solos, igual que el resto de las fotos).
+  //              Si la foto no se encuentra, se usa el color como respaldo
+  //              automáticamente, sin errores.
+  // =====================================================================
+  const SEAL_STYLE = 'color';
+
+  if (SEAL_STYLE === 'photo'){
+    (function tryLoadSealPhoto(extIndex){
+      const exts = ['jpg', 'jpeg', 'png', 'webp'];
+      if (extIndex >= exts.length) return; // no se encontró: se queda con el color
+      const testImg = new Image();
+      testImg.onload = () => {
+        seal.style.backgroundImage = `url("images/sello.${exts[extIndex]}")`;
+        seal.classList.add('photo-mode');
+      };
+      testImg.onerror = () => tryLoadSealPhoto(extIndex + 1);
+      testImg.src = `images/sello.${exts[extIndex]}`;
+    })(0);
+  }
+
+  // =====================================================================
+  // CONFIGURACIÓN DE MÚSICA — edita estas dos líneas a tu gusto:
+  //
+  // MUSIC_MODE:
+  //   'manual' -> la música SOLO se reproduce cuando el invitado toca
+  //               el botón flotante (comportamiento actual).
+  //   'auto'   -> la música arranca sola unos segundos después de que
+  //               el invitado toque el sello para abrir la invitación.
+  //               (los navegadores exigen que haya un toque/clic previo
+  //               para permitir sonido automático; tocar el sello cuenta
+  //               como ese toque, así que sí funciona).
+  //
+  // MUSIC_AUTO_DELAY_MS: cuántos milisegundos esperar antes de arrancar
+  //   la música en modo 'auto'. 3000 = 3 segundos.
+  //
+  // VOLUMEN: se deja fijo dentro del código (no hay control visible para
+  //   el invitado) porque iOS no permite ajustar el volumen por código
+  //   — ahí el volumen solo lo controlan los botones físicos del celular,
+  //   es una restricción de Apple, no un error de esta página. En Android
+  //   y computadora sí respeta este valor.
+  //   MUSIC_VOLUME va de 0 (mudo) a 1 (máximo). 0.55 = 55%, un punto medio
+  //   agradable: se nota bien sin sentirse alto. Súbelo a 0.7 u 0.8 si
+  //   quieres que la música se note todavía más.
+  // =====================================================================
+  const MUSIC_MODE = 'auto';
+  const MUSIC_AUTO_DELAY_MS = 300;
+  const MUSIC_VOLUME = 0.40;
+
+  audio.volume = MUSIC_VOLUME;
+  sealAudio.volume = SEAL_VOLUME;
+  // En varios navegadores móviles el volumen se reinicia a 100% cuando
+  // terminan de cargar el audio (después de que ya lo habíamos fijado
+  // arriba), así que lo volvemos a aplicar en cuanto el audio esté listo.
+  audio.addEventListener('loadedmetadata', () => { audio.volume = MUSIC_VOLUME; });
+  audio.addEventListener('canplay', () => { audio.volume = MUSIC_VOLUME; });
+  if (sealAudio){
+    sealAudio.addEventListener('loadedmetadata', () => { sealAudio.volume = SEAL_VOLUME; });
+    sealAudio.addEventListener('canplay', () => { sealAudio.volume = SEAL_VOLUME; });
+  }
+
+  function startMusic(){
+    audio.volume = MUSIC_VOLUME;
+    audio.play()
+      .then(() => {
+        // Se vuelve a fijar justo después de arrancar: algunos navegadores
+        // de Android reinician el volumen al iniciar la reproducción.
+        audio.volume = MUSIC_VOLUME;
+        musicBtn.classList.add('playing');
+      })
+      .catch(() => { note.classList.add('show'); setTimeout(() => note.classList.remove('show'), 4000); });
+  }
+
+  seal.addEventListener('click', () => {
+    seal.classList.add('opening');
+    // Reproducir el sonido del sello 0.5 segundos después de tocar,
+    // sin bucle (una sola vez)
+    const sealSound = document.getElementById('sealSound');
+    setTimeout(() => {
+      if (sealSound) {
+        sealSound.currentTime = 0;
+        sealSound.play().catch(() => {
+          // Si falla (sin audio cargado), no hace nada, continúa normalmente
+        });
+      }
+    }, 500);
+    
+    setTimeout(() => {
+      cover.classList.add('hidden');
+      main.classList.add('show');
+      document.body.style.overflow = 'auto';
+      revealOnScroll();
+      if (MUSIC_MODE === 'auto'){
+        setTimeout(startMusic, MUSIC_AUTO_DELAY_MS);
+      }
+    }, 650);
+  });
+
+  document.body.style.overflow = 'hidden';
+
+  // Envuelve cada palabra de un texto en su propio <span> para poder
+  // animarlas una por una (con un pequeño retraso escalonado) cuando la
+  // sección entra en pantalla al hacer scroll.
+  function wrapWords(el){
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach((word, i) => {
+      const span = document.createElement('span');
+      span.className = 'word';
+      span.style.transitionDelay = (i * 40) + 'ms';
+      span.textContent = word;
+      el.appendChild(span);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+  }
+  document.querySelectorAll('.reveal h2, .reveal .eyebrow, .reveal .quote').forEach(wrapWords);
+
+  function revealOnScroll(){
+    const items = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.15 });
+    items.forEach(i => obs.observe(i));
+  }
+
+  musicBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      startMusic();
+    } else {
+      audio.pause();
+      musicBtn.classList.remove('playing');
+    }
+  });
+
+  // =====================================================================
+  // CUENTA REGRESIVA — EDITAR: pon aquí la fecha y hora reales del
+  // evento en formato AAAA-MM-DDTHH:mm:ss (24 horas). Por ejemplo, para
+  // el 15 de noviembre de 2026 a las 8:00 p.m.:
+  //   '2026-11-15T20:00:00'
+  // Usa la hora de tu ciudad (Juárez); el conteo funciona con la hora
+  // del celular/computadora de cada invitado.
+  //
+  // Esta MISMA fecha es la que se muestra automáticamente en la tarjeta
+  // de Recepción (arriba, en "Fecha & Lugar") — solo la editas aquí, una
+  // vez, y se actualiza sola en los dos lugares. No hay que tocar nada
+  // más para que ambas coincidan.
+  // =====================================================================
+  const EVENT_DATE = '2026-12-27T21:00:00';
+
+  const receptionDateEl = document.getElementById('receptionDate');
+  if (receptionDateEl){
+    const formatted = new Date(EVENT_DATE).toLocaleDateString('es-MX', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    });
+    receptionDateEl.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    // La ceremonia usa la misma fecha. Si fuera otro día, escribe la fecha a mano
+    // dentro de <p class="big" id="ceremonyDate"> y borra estas 3 líneas.
+    const ceremonyDateEl = document.getElementById('ceremonyDate');
+    if (ceremonyDateEl) ceremonyDateEl.textContent = receptionDateEl.textContent;
+  }
+
+  const cdDays = document.getElementById('cdDays');
+  const cdHours = document.getElementById('cdHours');
+  const cdMinutes = document.getElementById('cdMinutes');
+  const cdSeconds = document.getElementById('cdSeconds');
+  const countdownBox = document.getElementById('countdown');
+  const countdownDone = document.getElementById('countdownDone');
+  let countdownTimer;
+
+  function updateCountdown(){
+    const diff = new Date(EVENT_DATE).getTime() - Date.now();
+    if (diff <= 0){
+      countdownBox.style.display = 'none';
+      countdownDone.style.display = 'block';
+      clearInterval(countdownTimer);
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    cdDays.textContent = String(d).padStart(2, '0');
+    cdHours.textContent = String(h).padStart(2, '0');
+    cdMinutes.textContent = String(m).padStart(2, '0');
+    cdSeconds.textContent = String(s).padStart(2, '0');
+  }
+  updateCountdown();
+  countdownTimer = setInterval(updateCountdown, 1000);
+
+  // =====================================================================
+  // SEMILLAS DORADAS (DIENTE DE LEÓN) FLOTANDO + DEGRADADO DE ATARDECER AL HACER SCROLL
+  // Cantidad de semillas flotando: SPARKLES_DESKTOP / SPARKLES_MOBILE (0 = ninguna)
+  // =====================================================================
+  const SPARKLES_DESKTOP = 22;
+  const SPARKLES_MOBILE = 14;
+
+  (function(){
+    const root = document.documentElement;
+    function updateSunset(){
+      const max = root.scrollHeight - window.innerHeight;
+      root.style.setProperty('--p', max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    }
+    window.addEventListener('scroll', updateSunset, { passive:true });
+    window.addEventListener('resize', updateSunset);
+    updateSunset();
+  })();
+
+  (function(){
+    const cv = document.getElementById('sparkles');
+    if (!cv) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = cv.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W = 0, H = 0;
+    function resize(){
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    const N = W < 520 ? SPARKLES_MOBILE : SPARKLES_DESKTOP;
+    // Semillas de diente de león: tallito + filamentos finos con puntita
+    const colors = ['#D9A02E', '#E3B04B', '#C98F22'];
+    function make(initial){
+      const fromLeft = !initial && Math.random() < 0.4;   // el viento las trae de abajo o del lado izquierdo
+      return {
+        x: initial ? Math.random() * W : (fromLeft ? -30 : Math.random() * W),
+        y: initial ? Math.random() * H : (fromLeft ? Math.random() * H : H + 30),
+        r: Math.random() * 8 + 8,                          // tamaño del "paraguas"
+        vx: Math.random() * 0.35 + 0.15,                   // empuje del viento hacia la derecha
+        vy: Math.random() * 0.3 + 0.12,                    // y hacia arriba
+        ph: Math.random() * 6.28,
+        sp: Math.random() * 0.012 + 0.006,
+        tilt: 0.25 + Math.random() * 0.25,
+        n: 11 + ((Math.random() * 4) | 0),                 // número de filamentos
+        c: colors[(Math.random() * colors.length) | 0]
+      };
+    }
+    const ps = Array.from({ length: N }, () => make(true));
+    let raf;
+    function drawSeed(p){
+      const r = p.r;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(Math.sin(p.ph) * 0.35 + p.tilt);
+      ctx.strokeStyle = p.c;
+      ctx.fillStyle = p.c;
+      ctx.lineCap = 'round';
+      // tallito
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, r * 1.5);
+      ctx.stroke();
+      // semilla
+      ctx.beginPath();
+      ctx.ellipse(0, r * 1.62, r * 0.1, r * 0.26, 0, 0, 6.283);
+      ctx.fill();
+      // filamentos en abanico
+      ctx.lineWidth = 0.8;
+      for (let k = 0; k < p.n; k++){
+        const t = k / (p.n - 1);
+        const ang = -Math.PI * 1.05 + t * Math.PI * 1.1;
+        const len = r * (0.85 + 0.15 * Math.sin(k * 2.3));
+        const ex = Math.cos(ang) * len, ey = Math.sin(ang) * len;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(ex, ey, 1, 0, 6.283);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      ctx.shadowColor = 'rgba(255,230,160,0.9)';
+      ctx.shadowBlur = 4;
+      for (const p of ps){
+        p.x += p.vx + Math.sin(p.ph * 1.7) * 0.12;
+        p.y -= p.vy + Math.cos(p.ph) * 0.08;
+        p.ph += p.sp;
+        if (p.x > W + 40 || p.y < -40) Object.assign(p, make(false));
+        ctx.globalAlpha = 0.65 + 0.3 * Math.sin(p.ph * 2);
+        drawSeed(p);
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(draw);
+    }
+    draw();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf); else draw();
+    });
+  })();
+
+  // =====================================================================
+  // FOTO DE FONDO — cómo se acomoda en la pantalla (cambia BG_FIT):
+  //   'smart'   -> se ve la foto COMPLETA, sin recortar ni ampliar; los
+  //                huecos a los lados se rellenan con la misma foto muy
+  //                difuminada. (recomendado)
+  //   'cover'   -> llena toda la pantalla, pero recorta lo que sobre.
+  //                Con BG_POSITION eliges qué parte conservar:
+  //                'center top' (arriba, para no cortar la cabeza),
+  //                'center center' o 'center bottom'.
+  // =====================================================================
+  const BG_FIT = 'smart';
+  const BG_POSITION = 'center top';
+
+  (function(){
+    const layer = document.getElementById('bgLayer');
+    const img = document.getElementById('bgImage');
+    const blur = document.getElementById('bgBlur');
+    if (!layer || !img) return;
+    if (BG_FIT === 'smart') layer.classList.add('smart');
+    img.style.objectPosition = BG_POSITION;
+    // Ajusta la foto completa dentro de la pantalla (sin recortar ni ampliar de más)
+    function fit(){
+      if (BG_FIT !== 'smart' || !img.naturalWidth) return;
+      const sc = Math.min(layer.clientWidth / img.naturalWidth, layer.clientHeight / img.naturalHeight);
+      img.style.width = (img.naturalWidth * sc) + 'px';
+      img.style.height = (img.naturalHeight * sc) + 'px';
+    }
+    function syncBlur(){
+      if (img.naturalWidth > 0 && img.src){
+        blur.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")';
+        blur.classList.add('on');
+        fit();
+      }
+    }
+    img.addEventListener('load', syncBlur);
+    window.addEventListener('resize', fit);
+    if (img.complete) syncBlur();
+  })();
+</script>
+
+</body>
+</html>
